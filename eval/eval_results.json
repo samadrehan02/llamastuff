@@ -1,0 +1,600 @@
+[
+  {
+    "id": 1,
+    "question": "list customers from india",
+    "status": "pass",
+    "sql": "SELECT Customers.first_name, Customers.last_name FROM Customers WHERE Customers.country = 'India' LIMIT 100;"
+  },
+  {
+    "id": 2,
+    "question": "which customers are from usa",
+    "status": "pass",
+    "sql": "SELECT Customers.first_name, Customers.last_name FROM Customers WHERE Customers.country = 'USA' LIMIT 100;"
+  },
+  {
+    "id": 3,
+    "question": "customers from uk",
+    "status": "pass",
+    "sql": "SELECT DISTINCT Customers.first_name, Customers.last_name FROM Customers JOIN Orders ON Customers.customer_id = Orders.customer_id WHERE Customers.country = 'UK' AND Orders.item LIKE '%product%' LIMIT 100;"
+  },
+  {
+    "id": 4,
+    "question": "customers from uae",
+    "status": "pass",
+    "sql": "SELECT Customers.first_name, Customers.last_name FROM Customers WHERE Customers.country = 'UAE' LIMIT 100;"
+  },
+  {
+    "id": 5,
+    "question": "customers from us",
+    "status": "pass",
+    "sql": "SELECT DISTINCT Customers.first_name, Customers.last_name FROM Customers JOIN Orders ON Customers.customer_id = Orders.customer_id WHERE Customers.country = 'USA' LIMIT 100;"
+  },
+  {
+    "id": 6,
+    "question": "list customers who ordered laptop",
+    "status": "pass",
+    "sql": "SELECT DISTINCT Customers.first_name, Customers.last_name FROM Customers JOIN Orders ON Customers.customer_id = Orders.customer_id WHERE Orders.item LIKE '%laptop%' LIMIT 100;"
+  },
+  {
+    "id": 7,
+    "question": "customers who ordered phone",
+    "status": "pass",
+    "sql": "SELECT DISTINCT Customers.first_name, Customers.last_name FROM Customers JOIN Orders ON Customers.customer_id = Orders.customer_id WHERE Orders.item LIKE '%phone%' LIMIT 100;"
+  },
+  {
+    "id": 8,
+    "question": "customers who bought chairs",
+    "status": "pass",
+    "sql": "SELECT DISTINCT Customers.first_name, Customers.last_name FROM Customers JOIN Orders ON Customers.customer_id = Orders.customer_id WHERE Orders.item LIKE '%chair%' LIMIT 100;"
+  },
+  {
+    "id": 9,
+    "question": "customers who ordered something",
+    "status": "pass",
+    "sql": "SELECT DISTINCT Customers.first_name, Customers.last_name FROM Customers JOIN Orders ON Customers.customer_id = Orders.customer_id WHERE Orders.item LIKE '%something%' LIMIT 100;"
+  },
+  {
+    "id": 10,
+    "question": "customers who ordered laptops",
+    "status": "pass",
+    "sql": "SELECT DISTINCT Customers.first_name, Customers.last_name FROM Customers JOIN Orders ON Customers.customer_id = Orders.customer_id WHERE Orders.item LIKE '%laptop%' LIMIT 100;"
+  },
+  {
+    "id": 11,
+    "question": "which customers ordered laptop",
+    "status": "pass",
+    "sql": "SELECT DISTINCT Customers.first_name, Customers.last_name FROM Customers JOIN Orders ON Customers.customer_id = Orders.customer_id WHERE Orders.item LIKE '%laptop%' LIMIT 100;"
+  },
+  {
+    "id": 12,
+    "question": "only from india",
+    "status": "pass",
+    "sql": "SELECT Customers.first_name, Customers.last_name FROM Customers WHERE Customers.country = 'India' LIMIT 100;"
+  },
+  {
+    "id": 13,
+    "question": "only from usa",
+    "status": "pass",
+    "sql": "SELECT Customers.first_name, Customers.last_name FROM Customers WHERE Customers.country = 'USA' LIMIT 100;"
+  },
+  {
+    "id": 14,
+    "question": "only those from uk",
+    "status": "fail",
+    "error": "Intent mismatch: expected sql, got error"
+  },
+  {
+    "id": 15,
+    "question": "from uae",
+    "status": "pass",
+    "sql": "SELECT Customers.first_name, Customers.last_name FROM Customers WHERE Customers.country = 'UAE' LIMIT 100;"
+  },
+  {
+    "id": 16,
+    "question": "list orders",
+    "status": "pass",
+    "sql": "SELECT DISTINCT Customers.first_name, Customers.last_name, Orders.item, Orders.amount FROM Customers JOIN Orders ON Customers.customer_id = Orders.customer_id LIMIT 100;"
+  },
+  {
+    "id": 17,
+    "question": "list orders",
+    "status": "pass",
+    "sql": "SELECT DISTINCT Orders.order_id, Orders.item, Customers.first_name, Customers.last_name FROM Customers JOIN Orders ON Customers.customer_id = Orders.customer_id LIMIT 100;"
+  },
+  {
+    "id": 18,
+    "question": "list orders",
+    "status": "pass",
+    "sql": "SELECT Shippings.shipping_id FROM Shippings LIMIT 100;"
+  },
+  {
+    "id": 19,
+    "question": "orders with shipped status",
+    "status": "pass",
+    "sql": "SELECT DISTINCT Customers.first_name, Customers.last_name FROM Customers JOIN Orders ON Customers.customer_id = Orders.customer_id JOIN Shippings ON Orders.order_id = Shippings.order_id WHERE Shippings.status_text = 'Shipped' LIMIT 100;"
+  },
+  {
+    "id": 20,
+    "question": "orders with delivered status",
+    "status": "pass",
+    "sql": "SELECT Shippings.shipping_id FROM Shippings LIMIT 100;"
+  },
+  {
+    "id": 21,
+    "question": "only shipped",
+    "status": "pass",
+    "sql": "SELECT Shippings.shipping_id FROM Shippings WHERE Shippings.status_text = 'Shipped' LIMIT 100;"
+  },
+  {
+    "id": 22,
+    "question": "only delivered",
+    "status": "pass",
+    "sql": "SELECT Shippings.shipping_id FROM Shippings WHERE Shippings.status_text = 'Delivered' LIMIT 100;"
+  },
+  {
+    "id": 23,
+    "question": "only dispatched",
+    "status": "pass",
+    "sql": "SELECT Shippings.shipping_id FROM Shippings WHERE Shippings.status_text = 'Dispatched' LIMIT 100;"
+  },
+  {
+    "id": 24,
+    "question": "how many customers are there",
+    "status": "pass",
+    "sql": "SELECT COUNT(*) FROM Customers LIMIT 100;"
+  },
+  {
+    "id": 25,
+    "question": "how many customers are from india",
+    "status": "pass",
+    "sql": "SELECT COUNT(*) FROM Customers WHERE Customers.country = 'India' LIMIT 100;"
+  },
+  {
+    "id": 26,
+    "question": "count customers from usa",
+    "status": "pass",
+    "sql": "SELECT COUNT(*) FROM Customers WHERE Customers.country = 'USA' LIMIT 100;"
+  },
+  {
+    "id": 27,
+    "question": "average order amount",
+    "status": "pass",
+    "sql": "SELECT DISTINCT Customers.first_name, Customers.last_name, AVG(Orders.amount) FROM Orders JOIN Customers ON Orders.customer_id = Customers.customer_id GROUP BY Customers.customer_id LIMIT 100;"
+  },
+  {
+    "id": 28,
+    "question": "average order amount per customer",
+    "status": "pass",
+    "sql": "SELECT DISTINCT Customers.first_name, Customers.last_name, AVG(Orders.amount) FROM Orders JOIN Customers ON Orders.customer_id = Customers.customer_id GROUP BY Customers.customer_id LIMIT 100;"
+  },
+  {
+    "id": 29,
+    "question": "total order amount per customer",
+    "status": "pass",
+    "sql": "SELECT DISTINCT Customers.first_name, Customers.last_name, SUM(Orders.amount) AS total_orders_amount FROM Customers JOIN Orders ON Customers.customer_id = Orders.customer_id GROUP BY Customers.customer_id LIMIT 100;"
+  },
+  {
+    "id": 30,
+    "question": "list all employees",
+    "status": "pass",
+    "sql": "SELECT Employees.employee_id, Employees.name, Employees.age, Departments.department_name FROM Employees INNER JOIN Departments ON Employees.department_id = Departments.department_id LIMIT 100;"
+  },
+  {
+    "id": 31,
+    "question": "employees older than 30",
+    "status": "pass",
+    "sql": "SELECT Employees.employee_id, Employees.name, Employees.age FROM Employees WHERE Employees.age > 30 LIMIT 100;"
+  },
+  {
+    "id": 32,
+    "question": "employees in department 2",
+    "status": "pass",
+    "sql": "SELECT Employees.employee_id, Employees.name, Employees.age FROM Employees INNER JOIN Departments ON Employees.department_id = Departments.department_id WHERE Departments.department_id = 2 LIMIT 100;"
+  },
+  {
+    "id": 33,
+    "question": "employees in department 3",
+    "status": "pass",
+    "sql": "SELECT Employees.employee_id, Employees.name, Employees.age FROM Employees INNER JOIN Departments ON Employees.department_id = Departments.department_id WHERE Departments.department_id = 3 LIMIT 100;"
+  },
+  {
+    "id": 34,
+    "question": "list all employees",
+    "status": "pass",
+    "sql": "SELECT Employees.employee_id, Employees.name, Employees.department_id FROM Employees LIMIT 100;"
+  },
+  {
+    "id": 35,
+    "question": "employees in department 1",
+    "status": "pass",
+    "sql": "SELECT Employees.employee_id, Employees.name FROM Employees WHERE Employees.department_id = 1 LIMIT 100;"
+  },
+  {
+    "id": 36,
+    "question": "department names",
+    "status": "pass",
+    "sql": "SELECT Departments.department_name FROM Departments LIMIT 100;"
+  },
+  {
+    "id": 37,
+    "question": "list departments",
+    "status": "pass",
+    "sql": "SELECT Departments.department_name FROM Departments LIMIT 100;"
+  },
+  {
+    "id": 38,
+    "question": "customers",
+    "status": "pass",
+    "sql": "SELECT Customers.first_name, Customers.last_name FROM Customers LIMIT 100;"
+  },
+  {
+    "id": 39,
+    "question": "and their orders",
+    "status": "pass",
+    "sql": "SELECT DISTINCT Customers.first_name, Customers.last_name, Orders.order_id, Orders.item FROM Customers JOIN Orders ON Customers.customer_id = Orders.customer_id LIMIT 100;"
+  },
+  {
+    "id": 40,
+    "question": "explain this",
+    "status": "pass",
+    "intent": "explain"
+  },
+  {
+    "id": 41,
+    "question": "explain the last query",
+    "status": "pass",
+    "intent": "explain"
+  },
+  {
+    "id": 42,
+    "question": "my name is samad",
+    "status": "pass",
+    "intent": "chat"
+  },
+  {
+    "id": 43,
+    "question": "what is my name",
+    "status": "pass",
+    "intent": "chat"
+  },
+  {
+    "id": 44,
+    "question": "hi",
+    "status": "pass",
+    "intent": "chat"
+  },
+  {
+    "id": 45,
+    "question": "good morning",
+    "status": "pass",
+    "intent": "chat"
+  },
+  {
+    "id": 46,
+    "question": "thanks",
+    "status": "pass",
+    "intent": "chat"
+  },
+  {
+    "id": 47,
+    "question": "what was my last sql query",
+    "status": "pass",
+    "intent": "chat"
+  },
+  {
+    "id": 48,
+    "status": "pass",
+    "intent": "reset"
+  },
+  {
+    "id": 49,
+    "question": "what did they order",
+    "status": "fail",
+    "error": "No SQL returned"
+  },
+  {
+    "id": 50,
+    "question": "customers from russia",
+    "status": "pass",
+    "sql": "SELECT Customers.first_name, Customers.last_name FROM Customers WHERE Customers.country = 'Russia' LIMIT 100;"
+  },
+  {
+    "id": 51,
+    "question": "customers from RUSSIA",
+    "status": "pass",
+    "sql": "SELECT Customers.first_name, Customers.last_name FROM Customers WHERE Customers.country = 'Russia' LIMIT 100;"
+  },
+  {
+    "id": 52,
+    "question": "customers younger than 25",
+    "status": "pass",
+    "sql": "SELECT Customers.first_name, Customers.last_name, Customers.age FROM Customers WHERE Customers.age < 25 LIMIT 100;"
+  },
+  {
+    "id": 53,
+    "question": "what did they order",
+    "status": "fail",
+    "error": "Intent mismatch: expected sql, got error"
+  },
+  {
+    "id": 54,
+    "question": "list shipped orders",
+    "status": "pass",
+    "sql": "SELECT Shippings.shipping_id FROM Shippings LIMIT 100;"
+  },
+  {
+    "id": 55,
+    "question": "only delivered",
+    "status": "pass",
+    "sql": "SELECT Shippings.shipping_id FROM Shippings WHERE Shippings.status_text = 'Delivered' LIMIT 100;"
+  },
+  {
+    "id": 56,
+    "question": "customers who ordered laptops above 1000",
+    "status": "pass",
+    "sql": "SELECT DISTINCT Customers.first_name, Customers.last_name FROM Customers JOIN Orders ON Customers.customer_id = Orders.customer_id WHERE Orders.item LIKE '%laptop%' AND Orders.amount > 1000 LIMIT 100;"
+  },
+  {
+    "id": 57,
+    "question": "only from uk",
+    "status": "pass",
+    "sql": "SELECT Customers.first_name, Customers.last_name FROM Customers WHERE Customers.country = 'UK' LIMIT 100;"
+  },
+  {
+    "id": 58,
+    "question": "customers from mars",
+    "status": "pass",
+    "sql": "SELECT Customers.first_name, Customers.last_name FROM Customers WHERE Customers.country = 'Mars' LIMIT 100;"
+  },
+  {
+    "id": 59,
+    "question": "customers from pluto",
+    "status": "pass",
+    "sql": "SELECT Customers.first_name, Customers.last_name FROM Customers WHERE Customers.country = 'Pluto' LIMIT 100;"
+  },
+  {
+    "id": 60,
+    "question": "list all orders",
+    "status": "pass",
+    "sql": "SELECT DISTINCT Customers.first_name, Customers.last_name, Orders.item, Orders.amount FROM Customers JOIN Orders ON Customers.customer_id = Orders.customer_id LIMIT 100;"
+  },
+  {
+    "id": 61,
+    "question": "only shipped ones",
+    "status": "fail",
+    "error": "Intent mismatch: expected sql, got error"
+  },
+  {
+    "id": 62,
+    "question": "customers who ordered chairs",
+    "status": "pass",
+    "sql": "SELECT DISTINCT Customers.first_name, Customers.last_name FROM Customers JOIN Orders ON Customers.customer_id = Orders.customer_id WHERE Orders.item LIKE '%chair%' LIMIT 100;"
+  },
+  {
+    "id": 63,
+    "question": "only those from india",
+    "status": "fail",
+    "error": "Intent mismatch: expected sql, got error"
+  },
+  {
+    "id": 64,
+    "question": "customers and employees",
+    "status": "fail",
+    "error": "No SQL returned"
+  },
+  {
+    "id": 65,
+    "question": "show schema",
+    "status": "pass",
+    "intent": "chat"
+  },
+  {
+    "id": 66,
+    "question": "what tables do you have",
+    "status": "pass",
+    "intent": "chat"
+  },
+  {
+    "id": 67,
+    "question": "explain sql joins",
+    "status": "pass",
+    "intent": "explain"
+  },
+  {
+    "id": 68,
+    "question": "employees",
+    "status": "pass",
+    "sql": "SELECT Employees.employee_id, Employees.name, Employees.age, Departments.department_name FROM Employees INNER JOIN Departments ON Employees.department_id = Departments.department_id LIMIT 100;"
+  },
+  {
+    "id": 69,
+    "question": "and their department",
+    "status": "pass",
+    "sql": "SELECT Employees.employee_id, Employees.name, Employees.age, Departments.department_name FROM Employees INNER JOIN Departments ON Employees.department_id = Departments.department_id LIMIT 100;"
+  },
+  {
+    "id": 70,
+    "question": "explain it simply",
+    "status": "pass",
+    "intent": "explain"
+  },
+  {
+    "id": 71,
+    "question": "customers who ordered phone",
+    "status": "pass",
+    "sql": "SELECT DISTINCT Customers.first_name, Customers.last_name FROM Customers JOIN Orders ON Customers.customer_id = Orders.customer_id WHERE Orders.item LIKE '%phone%' LIMIT 100;"
+  },
+  {
+    "id": 72,
+    "question": "only from usa",
+    "status": "pass",
+    "sql": "SELECT DISTINCT Customers.first_name, Customers.last_name FROM Customers WHERE Customers.country = 'USA' LIMIT 100;"
+  },
+  {
+    "id": 73,
+    "question": "customers who ordered something from india",
+    "status": "pass",
+    "sql": "SELECT DISTINCT Customers.first_name, Customers.last_name FROM Customers JOIN Orders ON Customers.customer_id = Orders.customer_id WHERE Orders.item LIKE '%s%' AND Customers.country = 'India' LIMIT 100;"
+  },
+  {
+    "id": 74,
+    "question": "list customers",
+    "status": "fail",
+    "error": "Intent mismatch: expected sql, got error"
+  },
+  {
+    "id": 75,
+    "question": "only shipped",
+    "status": "pass",
+    "sql": "SELECT Shippings.shipping_id FROM Shippings WHERE Shippings.status_text = 'Shipped' LIMIT 100;"
+  },
+  {
+    "id": 76,
+    "question": "employees in department 2",
+    "status": "pass",
+    "sql": "SELECT Employees.employee_id, Employees.name FROM Employees WHERE Employees.department_id = 2 LIMIT 100;"
+  },
+  {
+    "id": 77,
+    "question": "department names",
+    "status": "fail",
+    "error": "No SQL returned"
+  },
+  {
+    "id": 78,
+    "question": "customers who ordered laptops",
+    "status": "pass",
+    "sql": "SELECT DISTINCT Customers.first_name, Customers.last_name FROM Customers JOIN Orders ON Customers.customer_id = Orders.customer_id WHERE Orders.item LIKE '%laptop%' LIMIT 100;"
+  },
+  {
+    "id": 79,
+    "question": "only those from usa",
+    "status": "fail",
+    "error": "Intent mismatch: expected sql, got error"
+  },
+  {
+    "id": 80,
+    "status": "pass",
+    "intent": "reset"
+  },
+  {
+    "id": 81,
+    "question": "hi",
+    "status": "pass",
+    "intent": "chat"
+  },
+  {
+    "id": 82,
+    "question": "my name is alex",
+    "status": "pass",
+    "intent": "chat"
+  },
+  {
+    "id": 83,
+    "question": "what is my name",
+    "status": "pass",
+    "intent": "chat"
+  },
+  {
+    "id": 84,
+    "question": "list customers from india",
+    "status": "pass",
+    "sql": "SELECT Customers.first_name, Customers.last_name FROM Customers WHERE Customers.country = 'India' LIMIT 100;"
+  },
+  {
+    "id": 85,
+    "question": "what did they order",
+    "status": "fail",
+    "error": "Intent mismatch: expected sql, got error"
+  },
+  {
+    "id": 86,
+    "question": "explain that",
+    "status": "pass",
+    "intent": "explain"
+  },
+  {
+    "id": 87,
+    "question": "customers from india explain",
+    "status": "pass",
+    "intent": "explain"
+  },
+  {
+    "id": 88,
+    "question": "explain customers from india",
+    "status": "pass",
+    "intent": "explain"
+  },
+  {
+    "id": 89,
+    "question": "customers",
+    "status": "pass",
+    "sql": "SELECT DISTINCT Customers.first_name, Customers.last_name FROM Customers LIMIT 100;"
+  },
+  {
+    "id": 90,
+    "question": "and their orders",
+    "status": "pass",
+    "sql": "SELECT DISTINCT Customers.first_name, Customers.last_name, Orders.order_id, Orders.item FROM Customers JOIN Orders ON Customers.customer_id = Orders.customer_id LIMIT 100;"
+  },
+  {
+    "id": 91,
+    "question": "employees older than 40",
+    "status": "pass",
+    "sql": "SELECT Employees.employee_id, Employees.name, Employees.age FROM Employees WHERE Employees.age > 40 LIMIT 100;"
+  },
+  {
+    "id": 92,
+    "question": "employees older than 40",
+    "status": "fail",
+    "error": "No SQL returned"
+  },
+  {
+    "id": 93,
+    "question": "customers from india",
+    "status": "pass",
+    "sql": "SELECT Customers.first_name, Customers.last_name FROM Customers WHERE Customers.country = 'India' LIMIT 100;"
+  },
+  {
+    "id": 94,
+    "question": "only from usa",
+    "status": "pass",
+    "sql": "SELECT Customers.first_name, Customers.last_name FROM Customers WHERE Customers.country = 'USA' LIMIT 100;"
+  },
+  {
+    "id": 95,
+    "question": "customers who ordered laptops",
+    "status": "pass",
+    "sql": "SELECT DISTINCT Customers.first_name, Customers.last_name FROM Customers JOIN Orders ON Customers.customer_id = Orders.customer_id WHERE Orders.item LIKE '%laptop%' LIMIT 100;"
+  },
+  {
+    "id": 96,
+    "question": "only delivered ones",
+    "status": "fail",
+    "error": "Intent mismatch: expected sql, got error"
+  },
+  {
+    "id": 97,
+    "question": "good evening",
+    "status": "pass",
+    "intent": "chat"
+  },
+  {
+    "id": 98,
+    "question": "how are you",
+    "status": "pass",
+    "intent": "chat"
+  },
+  {
+    "id": 99,
+    "question": "thanks for your help",
+    "status": "pass",
+    "intent": "chat"
+  },
+  {
+    "id": 100,
+    "question": "customers who ordered laptops",
+    "status": "pass",
+    "sql": "SELECT Shippings.shipping_id FROM Shippings LIMIT 100;"
+  }
+]

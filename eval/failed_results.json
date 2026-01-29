@@ -1,0 +1,50 @@
+[
+  {
+    "id": 18,
+    "question": "list orders",
+    "status": "fail",
+    "error": "Intent mismatch: expected sql, got error"
+  },
+  {
+    "id": 20,
+    "question": "orders with delivered status",
+    "status": "fail",
+    "error": "Intent mismatch: expected sql, got error"
+  },
+  {
+    "id": 53,
+    "question": "what did they order",
+    "status": "fail",
+    "error": "Intent mismatch: expected sql, got error"
+  },
+  {
+    "id": 54,
+    "question": "list shipped orders",
+    "status": "fail",
+    "error": "Intent mismatch: expected sql, got error"
+  },
+  {
+    "id": 74,
+    "question": "list customers",
+    "status": "fail",
+    "error": "Intent mismatch: expected sql, got error"
+  },
+  {
+    "id": 77,
+    "question": "department names",
+    "status": "fail",
+    "error": "API_ERROR: Internal Server Error"
+  },
+  {
+    "id": 85,
+    "question": "what did they order",
+    "status": "fail",
+    "error": "Intent mismatch: expected sql, got error"
+  },
+  {
+    "id": 100,
+    "question": "customers who ordered laptops",
+    "status": "fail",
+    "error": "Intent mismatch: expected sql, got error"
+  }
+]

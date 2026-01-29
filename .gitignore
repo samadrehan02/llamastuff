@@ -1,0 +1,5 @@
+chroma_db/
+__pycache__/
+vosk-model-small-en-us-0.15/
+database.sqlite
+server_debug.log

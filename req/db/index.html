@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SQL Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 40px;
+    }
+    h1 {
+      margin-bottom: 10px;
+    }
+    textarea {
+      width: 100%;
+      height: 120px;
+      padding: 10px;
+      font-size: 14px;
+      background: #020617;
+      color: #e5e7eb;
+      border: 1px solid #334155;
+      border-radius: 6px;
+    }
+    button {
+      margin-top: 12px;
+      padding: 10px 16px;
+      font-size: 14px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1d4ed8;
+    }
+    pre {
+      margin-top: 20px;
+      padding: 14px;
+      background: #020617;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .error {
+      color: #f87171;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>NL → SQL</h1>
+  <p>Enter a question:</p>
+
+  <textarea id="question" placeholder="e.g. List customers whose shipping status is Delivered"></textarea>
+  <br />
+  <button onclick="generateSQL()">Generate SQL</button>
+
+  <pre id="output"></pre>
+
+  <script>
+    async function generateSQL() {
+      const question = document.getElementById("question").value;
+      const output = document.getElementById("output");
+      output.textContent = "Generating...";
+
+      try {
+        const res = await fetch("http://127.0.0.1:9000/generate_sql", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ question })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          output.innerHTML = `<span class="error">${JSON.stringify(data, null, 2)}</span>`;
+        } else {
+          output.textContent = data.sql;
+        }
+      } catch (err) {
+        output.innerHTML = `<span class="error">Error: ${err.message}</span>`;
+      }
+    }
+  </script>
+
+</body>
+</html>

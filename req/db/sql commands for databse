@@ -1,0 +1,15 @@
+INSERT INTO Shippings (
+    shipping_id,
+    order_id,
+    status_text
+)
+SELECT
+    ROW_NUMBER() OVER () AS shipping_id,
+    Orders.order_id,
+    CASE (ABS(RANDOM()) % 3)
+        WHEN 0 THEN 'Dispatched'
+        WHEN 1 THEN 'Shipped'
+        ELSE 'Delivered'
+    END
+FROM Orders
+LIMIT 200;
